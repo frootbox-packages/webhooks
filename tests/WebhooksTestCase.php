@@ -13,7 +13,6 @@ use Frootbox\Core\Extension\ExtensionPackage;
 use Frootbox\Core\Extension\Extensions;
 use Frootbox\Core\Queue\Worker;
 use Frootbox\Core\Tests\Support\NotesTestCase;
-use Frootbox\Webhooks\Delivery\Deliveries;
 use Frootbox\Webhooks\Delivery\Sender;
 use Frootbox\Webhooks\Webhook\Webhooks;
 use Symfony\Component\HttpClient\MockHttpClient;
@@ -52,10 +51,6 @@ abstract class WebhooksTestCase extends NotesTestCase
         return new Extensions([self::package()], 'webhooks');
     }
 
-    protected function tables(): array
-    {
-        return [Deliveries::TABLE, Webhooks::TABLE];
-    }
 
     protected function work(): void
     {

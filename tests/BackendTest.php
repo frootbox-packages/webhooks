@@ -14,9 +14,7 @@ use Frootbox\Core\Extension\Extensions;
 use Frootbox\Core\Queue\Worker;
 use Frootbox\Webhooks\Backend\WebhookHandler;
 use Frootbox\Webhooks\Backend\WebhooksHandler;
-use Frootbox\Webhooks\Delivery\Deliveries;
 use Frootbox\Webhooks\Delivery\Sender;
-use Frootbox\Webhooks\Webhook\Webhooks;
 use Frootbox\Webhooks\WebhooksExtension;
 use PHPUnit\Framework\Attributes\CoversClass;
 use Symfony\Component\HttpClient\MockHttpClient;
@@ -43,10 +41,6 @@ final class BackendTest extends BackendTestCase
         return ['languages' => ['de' => ['title' => 'Deutsch']]];
     }
 
-    protected function tables(): array
-    {
-        return [Deliveries::TABLE, Webhooks::TABLE];
-    }
 
     public function testAdminsSetUpWebhooksAndSeeTheirDeliveries(): void
     {
